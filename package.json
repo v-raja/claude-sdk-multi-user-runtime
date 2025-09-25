@@ -1,0 +1,46 @@
+{
+  "name": "@claude-sdk/multi-user-runtime",
+  "version": "1.0.0",
+  "description": "Multi-user WebSocket runtime for Claude SDK agents",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "bun build ./src/index.ts --outdir=./dist --target=node --external=@anthropic-ai/claude-code --external=bun:sqlite",
+    "dev": "bun run src/index.ts",
+    "type-check": "tsc --noEmit",
+    "prepare": "bun run build"
+  },
+  "keywords": [
+    "claude",
+    "sdk",
+    "websocket",
+    "multi-user",
+    "agent",
+    "runtime"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "^1.0.120"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.21",
+    "@types/node": "^24.5.1",
+    "typescript": "^5.9.2"
+  },
+  "peerDependencies": {
+    "bun": ">=1.0.0"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.js"
+    }
+  }
+}
